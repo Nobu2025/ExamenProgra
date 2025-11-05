@@ -86,6 +86,38 @@ from flask import Flask,jsonify,render_template_string,request,redirect,url_for
 app = Flask(__name__)
 dispositivos={}
 
+@app.route ('/')
+def inicio():
+    return "aqui no hay nah ponga http://127.0.0.1:5000/dispositivos_html para ver algo"
+
+
+@app.route('/dispositivos_html', methods=["GET"])
+def mods_dispositivos():
+    if not dispositivos:
+        return "<h1>sin dispositivos</h1>"
+    
+    
+    html="<h1>Dispositivos de red </h1>"
+    
+    
+
+    for d in dispositivos.values():
+        html += f"""
+    <table border="1">
+         <tbody>
+            <tr><td>id</td><td>{d['id']}</td></tr>
+            <tr><td>nombre</td><td>{d['nombre']}</td></tr>
+            <tr><td>descripcion</td><td>{d['descripcion']}</td></tr>
+            <tr><td>ip</td><td>{d['ip']}</td></tr>
+            <tr><td>mac</td><td>{d['mac']}</td></tr>
+            <tr><td>ubicacion</td><td>{d['ubicacion']}</td></tr>
+            <tr><td>tipo</td><td>{d['tipo']}</td></tr>
+            <tr><td>otros</td><td>{d['otros']}</td></tr>
+        </tbody>
+    </table>
+"""
+        return render_template_string(html)
+
     
 
 
