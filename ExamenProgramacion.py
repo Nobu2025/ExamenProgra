@@ -152,6 +152,25 @@ def dispositivos_pos():
 }
     return jsonify({"mensaje": "el dispositivo se agrego correctamente", "dispositivo": dispositivos[id_dispositivo]})
 
+@app.route('/dispositivos/<id>', methods=['PUT'])
+def actualizar_dispositivo(id):
+    if id not in dispositivos:
+        return jsonify({"error": "no se pudo encontrar el dispositivo"})
+
+    if not request.is_json:
+        return jsonify({"error": "Se requiere una tablita"})
+
+    data = request.get_json()
+    dispositivo = dispositivos[id]
+
+    for campo in ["nombre", "descripcion", "ip", "mac", "ubicacion", "tipo", "otros"]:
+        if campo in data:
+            dispositivo[campo] = data[campo]
+
+    return jsonify({
+        "mensaje": "Dispositivo actualizado correctamente",
+        "dispositivo": dispositivo
+    })
     
 
 
