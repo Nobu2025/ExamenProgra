@@ -116,7 +116,41 @@ def mods_dispositivos():
         </tbody>
     </table>
 """
-        return render_template_string(html)
+    return render_template_string(html)
+    
+
+@app.route('/dispositivos', methods=["POST"])
+def dispositivos_pos():
+    if not request.is_json:
+        return jsonify({"error":"se requiere un json"})
+    
+    data=request.get_json()
+    campos_requeridos=["id","nombre","descripcion","ip","mac","ubicacion","tipo"]
+
+    
+    data = request.get_json()
+    campos_requeridos = ["id", "nombre", "descripcion", "ip", "mac", "ubicacion", "tipo"]
+
+    for campo in campos_requeridos:
+        if campo not in data:
+            return jsonify({"error": f"Falta el campo '{campo}'"})
+
+    id_dispositivo = data["id"]
+
+    if id_dispositivo in dispositivos:
+        return jsonify({"error": "Ya existe un dispositivo con este ID"})
+
+    dispositivos[id_dispositivo] = {
+    "id":data ["id"],
+    "nombre":data ["nombre"],
+    "descripcion":data ["descripcion"],
+    "ip":data ["ip"],
+    "mac":data ["mac"],
+    "ubicacion":data ["ubicacion"],
+    "tipo":data ["tipo"],
+    "otros":data.get ("otros")
+}
+    return jsonify({"mensaje": "el dispositivo se agrego correctamente", "dispositivo": dispositivos[id_dispositivo]})
 
     
 
